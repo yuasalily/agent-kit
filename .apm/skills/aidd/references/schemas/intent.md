@@ -50,7 +50,7 @@ status: draft
 | 状態値 | 意味 | 適用条件 |
 |---|---|---|
 | `required` | 当該Intentで実行する実行ステップ。 | 下記`skip`の条件を満たす実行ステップ以外は単一Unit構成の場合を含め指定する。 |
-| `skip` | 当該Intentで実行を省略する実行ステップ。 | `vision`・`spec`・`arch`のうち、[`governance.md`](../governance.md) 1.3に定める当該フェーズ定義に該当する作成・変更を伴わず、かつ後続の`required`実行ステップが前提とする成果物が存在する場合に限り指定できる。 |
+| `skip` | 当該Intentで実行を省略する実行ステップ。 | `vision`・`spec`・`arch`のうち、[`governance.md`](../governance.md) 1.3に定める当該フェーズのスコープに該当する作成・変更を伴わず、かつ後続の`required`実行ステップが前提とする成果物が存在する場合に限り指定できる。 |
 
 - `ai_approval`・`human_approval`
   - [`governance.md`](../governance.md) 1.2に定める二段階承認ゲートに対応するAI完了確認および人間承認の状態を表す。それぞれ以下の状態値をとる。
