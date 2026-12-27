@@ -18,19 +18,16 @@ status: draft
 | `id` | `<intent-id>` | 当該Intentの識別子。 |
 | `title` | `<Intentの名称>` | Intentの名称。 |
 | `status` | `draft` \| `reviewed` \| `accepted` | `init`成果物としての承認状態。 |
-| `intent_status` | `in_progress` \| `close_reviewed` \| `completed` \| `abort_reviewed` \| `aborted` | Intent全体のライフサイクル状態。 |
-| `origin_intent` | `<intent-id>` \| `-` | 引き継ぎ元の`aborted`のIntent識別子。引き継ぎがない場合は`-`。 |
+| `intent_status` | `in_progress` \| `close_reviewed` \| `completed` | Intent全体のライフサイクル状態。 |
 
 ## 2 状態と変更可否
-`intent_status`と`status`は常に下表の組み合わせのいずれかを満たさなければならない。`intent_status`が`completed`および`aborted`以外のIntentを進行中のIntentと呼ぶ。
+`intent_status`と`status`は常に下表の組み合わせのいずれかを満たさなければならない。`intent_status`が`completed`以外のIntentを進行中のIntentと呼ぶ。
 
 | `intent_status` | 許容する`status` | Intent配下の変更可否 | 定義 |
 |---|---|---|---|
 | `in_progress` | `draft` \| `reviewed` \| `accepted` | 変更可 | 進行中のIntent。 |
 | `close_reviewed` | `accepted` | 変更可 | `close`のAI完了確認を通過し、人間承認待ちの状態。 |
 | `completed` | `accepted` | 変更不可 | `close`の人間承認を通過し、完了が確定した状態。 |
-| `abort_reviewed` | `draft` \| `reviewed` \| `accepted` | 変更可 | `abort`のAI完了確認を通過し、人間承認待ちの状態。 |
-| `aborted` | `draft` \| `reviewed` \| `accepted` | 変更不可 | `abort`の人間承認を通過し、中断・凍結された状態。 |
 
 ## 3 テンプレート
 本文は以下のテンプレートに従う。
@@ -42,7 +39,6 @@ id: <intent-id>
 title: <Intentの名称>
 status: draft
 intent_status: in_progress
-origin_intent: -
 ---
 
 # Intent: <Intentの名称>
@@ -53,6 +49,4 @@ origin_intent: -
   - <本Intent完了時に実現されているべき状態>
 - 対象外
   - <スコープ内または隣接する事項のうち本Intentでは扱わない事項。ない場合は「該当なし」>
-- 引き継ぎ事項
-  - <origin_intent指定時は引き継ぎ元からの変更点・解消した差分。ない場合は「該当なし」>
 ```

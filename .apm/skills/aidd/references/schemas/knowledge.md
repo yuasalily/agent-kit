@@ -21,7 +21,7 @@ status: draft
 ## 2 記載基準
 - `aidd-docs/knowledge.md`には、ソースコードや自動テストから直接読み取れないシステム横断の知識、制約、運用前提のみを記載する。
 - 特定箇所の実装詳細や一時的な作業メモは記載しない。
-- `aidd-docs/intents/<intent-id>/knowledge-inbox.md`は当該Intentの各フェーズで生じた候補を保持し、`close`で精査して必要な事項を`aidd-docs/knowledge.md`へ反映する。完了または中断後も精査履歴として保持する。
+- `aidd-docs/intents/<intent-id>/knowledge-inbox.md`は当該Intentの各フェーズで生じた候補を保持し、`close`で精査して必要な事項を`aidd-docs/knowledge.md`へ反映する。完了後も精査履歴として保持する。
 
 ## 3 テンプレート
 ### 3.1 `aidd-docs/knowledge.md`
@@ -54,6 +54,8 @@ status: accepted
   - <Unit完了後に実施するコマンドや手順。Unit単位の積み上げPR作成など。ない場合は「該当なし」>
 - Intent完了後に実施すること
   - <Intent完了後に実施するコマンドや手順。PR作成、マージ、worktree削除など。ない場合は「該当なし」>
+- Intent破棄時に実施すること
+  - <Intentを破棄する際のコマンドや手順。ブランチやworktreeの削除、未統合変更の破棄など>
 - ビルド・検証時に実施すること
   - <ビルド、自動テスト、静的解析、実物動作確認に用いるコマンドや手順>
 ```

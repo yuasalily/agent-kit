@@ -40,8 +40,7 @@ flowchart TD
 | 識別子 | フェーズ名 | スコープ | スコープ外 |
 |---|---|---|---|
 | `init` | Intent初期化 | 変更の動機、意図レベルの達成イメージ、および本Intentの大枠の境界を定め、開始を確定する。 | 具体的な機能仕様や受入基準の定義、システム構造や技術方針の決定、Unit分割、詳細設計、および実装手段。 |
-| `close` | Intent完了 | Intent内の成果物・意思決定記録・実装の整合性検証、`<intent-id>/knowledge-inbox.md`の精査を含むシステム横断で保持すべき知識の`aidd-docs/knowledge.md`への反映、および完了の確定を行う。 | 新たな仕様・設計判断の追加、成果物やソースコード・自動テストの修正、および`aidd-docs/product-vision.md`の改定。 |
-| `abort` | Intent中断 | 進行中Intentの記録凍結と退避先への移動、当該Intentで変更した常設正本のIntent開始前状態へのロールバック、および中断状態の確定を行う。 | 仕様・設計の継続検討、ロールバック以外の常設正本の変更、および後続Intentの開始。 |
+| `close` | Intent完了 | Intent内の成果物・意思決定記録・実装の整合性検証、`aidd-docs/intents/<intent-id>/knowledge-inbox.md`の精査を含むシステム横断で保持すべき知識の`aidd-docs/knowledge.md`への反映、および完了の確定を行う。 | 新たな仕様・設計判断の追加、成果物やソースコード・自動テストの修正、および`aidd-docs/product-vision.md`の改定。 |
 
 #### 1.3.2 開発フェーズ
 | 識別子 | フェーズ名 | スコープ | スコープ外 |
@@ -65,7 +64,7 @@ flowchart TD
 - 常設正本
   - リポジトリ全体で常時有効な正本。
 - Intent内文書
-  - 進行中の当該Intent内でのみ有効な根拠。完了または中断後は変更履歴として扱い、システム全体の正本としては扱わない。
+  - 進行中の当該Intent内でのみ有効な根拠。完了後は変更履歴として扱い、システム全体の正本としては扱わない。
 
 | 配置先 | 区分 | 責務 |
 |---|---|---|
@@ -80,7 +79,6 @@ flowchart TD
 | `aidd-docs/intents/<intent-id>/architecture.md` | `Intent内文書` | 当該Intentにおけるシステム全体構造、モジュール境界、技術選定、および横断方針の設計書。 |
 | `aidd-docs/intents/<intent-id>/units.md` | `Intent内文書` | Unitの分割構成、各Unitの責務境界、実行順序、および各Unitの実装承認状態を管理する計画書。 |
 | `aidd-docs/intents/<intent-id>/units/<MMMM>-<unit-slug>/design.md` | `Intent内文書` | 個別Unitの内部データ構造、インターフェース、エラー処理、および検証計画を定める詳細設計書。 |
-| `aidd-docs/intents/aborted/<intent-id>/` | `Intent内文書` | 中断・凍結されたIntent一式の退避先ディレクトリ。 |
 
 ### 2.3 メタデータ仕様
 すべての`.md`ドキュメントは、各スキーマ定義で別段の定めがある場合を除き、先頭に少なくとも以下のYAML Frontmatter項目を記述する。
@@ -132,10 +130,9 @@ status: <状態>
 | `design`、`impl`フェーズの質問ファイル | `Q-<NNNN>-u<MMMM>-<phase>-<kebab-slug>.md` |
 
 #### 2.4.2 参照規則
-退避などによるファイル移動で参照切れが生じないよう、参照先に応じて以下の表記を使用する。
+参照先に応じて以下の表記を使用する。
 
 | 参照対象 | 表記規則 | 記述例 |
 |---|---|---|
 | `.agents/skills/aidd/`配下の文書間 | 相対パスによるMarkdownリンク | `` [`governance.md`](../governance.md) `` |
-| `aidd-docs/`直下の文書 | リポジトリルート基準のパス | `aidd-docs/product-vision.md`、`aidd-docs/knowledge.md` |
-| `aidd-docs/intents/`配下の文書 | `<intent-id>/<Intent内相対パス>` | `<intent-id>/spec.md`、`<intent-id>/units/<MMMM>-<unit-slug>/design.md` |
+| `aidd-docs/`配下の文書 | リポジトリルート基準のパス | `aidd-docs/product-vision.md`、`aidd-docs/intents/<intent-id>/spec.md` |

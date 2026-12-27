@@ -17,7 +17,7 @@ status: draft
 | `type` | `Question` | 固定値。 |
 | `id` | `Q-<NNNN>` | 当該Intentの質問識別子。 |
 | `title` | `<論点の名称>` | 解決する論点・判断事項を表す名称。 |
-| `phase` | `abort`を除く`<phase>` | 質問の対象フェーズ。 |
+| `phase` | `<phase>` | 質問の対象フェーズ。 |
 | `unit` | `<Unitディレクトリ名>` \| `-` | 質問の対象Unit。ない場合は`-`。 |
 | `status` | `open` \| `accepted` \| `superseded` \| `rejected` | 質問・意思決定の状態。 |
 
