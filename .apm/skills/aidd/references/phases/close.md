@@ -5,40 +5,41 @@ status: draft
 ---
 
 # Close Phase Guide
-本書は`close`における整合性検証、`aidd-docs/knowledge.md`への知識反映、およびIntent完了確定の固有ルールを定める。共通手順は[`common.md`](common.md)に従う。
+`close`における整合性検証、`aidd-docs/knowledge.md`への知識反映、AI完了確認、および人間承認のフローを定める。
+- 変更可能対象
+  - `<intent-id>/intent.md`の`intent_status`
+  - `aidd-docs/knowledge.md`
+  - `<intent-id>/questions/Q-<NNNN>-close-<kebab-slug>.md`
 
-## 1 契約
-### 1.1 参照対象
-- [`governance.md`](../governance.md)
-- [`common.md`](common.md)
-- [`schemas/intent.md`](../schemas/intent.md)
-- [`schemas/knowledge.md`](../schemas/knowledge.md)
-- [`schemas/question.md`](../schemas/question.md)
-- `aidd-docs/product-vision.md`
-- `aidd-docs/knowledge.md`
-- `<intent-id>/`配下の全ファイル
-- ソースコード・自動テスト
+## 1 実施・修正フロー
+Intent全体の整合性を検証し、`aidd-docs/knowledge.md`へ必要な知識を反映する。
+1. 当該Intent内の作成済み成果物、`<intent-id>/units.md`の全Unitの`impl_status`、`aidd-docs/product-vision.md`、当該Intent内の質問、およびソースコード・自動テストの整合性を検証する。未完了の成果物・Unit、`open`の質問、または不整合が見つかった場合は修正せず、対象フェーズへの手戻りを人間へ報告して終了する。
+2. `<intent-id>/knowledge-inbox.md`、当該Intent内で得られた知見、当該Intent内の`accepted`の質問、および指摘や修正指示を精査し、システム横断の知識や制約の候補を洗い出す。
+3. 洗い出した各候補について、上位から順にどの段階で対処すべきか判定する。
+   - アーキテクチャや構造で違反できない形に排除する。
+   - 型、lint、またはCIチェックで機械的に強制する。
+   - 自動テストで振る舞いを検証する。
+   - 上記で強制や検証ができないシステム横断の知識、制約、または運用前提として文書へ記録する。
+4. アーキテクチャ、型・lint・CI、または自動テストで対処すべき候補は`aidd-docs/knowledge.md`へ書かず、後続Intentの候補として人間へ報告する。文書へ記録すべき候補のみ`aidd-docs/knowledge.md`へ反映し、更新した場合は`status`を`draft`とする。未決定論点がある場合は質問起票フローを実行する。
+5. 品質見直し・修正フローを実行する。
+6. 変更確定フローを実行する。
 
-### 1.2 変更可能対象
-- `<intent-id>/intent.md`の`intent_status`
-- `aidd-docs/knowledge.md`
-- `<intent-id>/questions/Q-<NNNN>-close-<kebab-slug>.md`
+## 2 AI完了確認フロー
+`close`の完了条件を検証する。`aidd-docs/knowledge.md`本体は直接修正しない。
+1. 以下の完了条件をすべて検証する。
+   - 当該Intent内の作成済み成果物、`<intent-id>/units.md`の全Unitの`impl_status`、および存在する`aidd-docs/product-vision.md`がすべて`accepted`である。
+   - 当該Intent内に`open`の質問が存在しない。
+   - Intent内の成果物、意思決定記録、およびソースコード・自動テストの間に未解消の不整合がない。
+   - `<intent-id>/knowledge-inbox.md`およびIntent内の知見の精査結果に漏れや矛盾がなく、`aidd-docs/knowledge.md`に未記入項目やプレースホルダーが残っていない。
+   - `aidd-docs/knowledge.md`へ追記された事項が、アーキテクチャ、型・lint・CI、または自動テストで対処すべき内容ではなく、文書で保持すべきシステム横断の知識や制約に絞られている。
+   - 変更可能対象の範囲外が変更されていない。
+2. すべて合格した場合は`<intent-id>/intent.md`の`intent_status`を`close_reviewed`へ更新する。1つでも不合格の場合は`in_progress`を維持し、必要に応じて質問起票フローを実行した上で指摘内容を報告する。
+3. 変更確定フローを実行する。
 
-## 2 開始条件
-- `<intent-id>/intent.md`の`intent_status`が`in_progress`であること。
-- 当該Intent内の作成済み成果物および`aidd-docs/product-vision.md`がすべて`accepted`であること。
-- `<intent-id>/units.md`が存在し、すべてのUnitの`impl_status`が`accepted`であること。
-- 当該Intent内に`open`の質問が存在しないこと。
-
-## 3 実施固有ルール
-- Intent内の全成果物、`accepted`の質問、およびソースコード・自動テストの整合性を検証する。不整合が見つかった場合は修正せず、対象フェーズへの手戻りを報告する。
-- `<intent-id>/knowledge-inbox.md`およびIntent内で得られた知見を精査し、コードやテストから直接読み取れないシステム横断の知識・制約のみを`aidd-docs/knowledge.md`へ反映する。
-
-## 4 AI完了確認の固有観点
-- 2の開始条件をすべて満たし、Intent内の成果物、意思決定記録、および実装の間に未解消の不整合がないこと。
-- `aidd-docs/knowledge.md`が[`schemas/knowledge.md`](../schemas/knowledge.md)に準拠し、`<intent-id>/knowledge-inbox.md`の精査結果に漏れや矛盾がないこと。
-- [`governance.md`](../governance.md) 1.3.1の`close`のスコープ外へ踏み込んでいないこと。
-
-## 5 承認状態の更新対象
-- AI完了確認合格で`<intent-id>/intent.md`の`intent_status`を`close_reviewed`にする。
-- 人間承認通過で`<intent-id>/intent.md`の`intent_status`を`completed`にする。差し戻し時は`in_progress`へ戻す。
+## 3 人間承認フロー
+Intent完了について人間の承認を確認し状態を更新する。
+1. 整合性検証の結果および`aidd-docs/knowledge.md`の更新内容について人間の判断を確認する。
+2. 承認された場合は`<intent-id>/intent.md`の`intent_status`を`completed`へ更新し、`aidd-docs/knowledge.md`の`status`が`draft`であれば`accepted`へ更新する。
+3. 修正指示がある場合は、新たに確定した方針や未決定論点について質問起票フローを実行し、`<intent-id>/intent.md`の`intent_status`を`in_progress`へ戻す。
+4. 変更確定フローを実行する。
+5. 承認された場合は、`aidd-docs/knowledge.md`の`Intent完了後に実施すること`を実行する。
