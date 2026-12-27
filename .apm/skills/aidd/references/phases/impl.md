@@ -27,7 +27,7 @@ status: draft
 - ソースコード・自動テスト
 - `<intent-id>/units.md`の対象Unit行の`impl_status`
 - `<intent-id>/questions/Q-<NNNN>-u<MMMM>-impl-<kebab-slug>.md`
-- `aidd-docs/knowledge-inbox.md`
+- `<intent-id>/knowledge-inbox.md`
 
 ## 2 開始条件
 - 対象Unitの`<intent-id>/units/<MMMM>-<unit-slug>/design.md`が存在し`status`が`accepted`であること。

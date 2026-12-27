@@ -8,7 +8,6 @@ status: draft
 AI-DDの初期構成を作成し、外部ツールおよび運用・開発上の前提を`aidd-docs/knowledge.md`へ記録する。
 - 変更可能対象
   - `aidd-docs/knowledge.md`
-  - `aidd-docs/knowledge-inbox.md`
   - `aidd-docs/intents/`
 
 ## 1 初期セットアップフロー
@@ -18,7 +17,7 @@ AI-DDの初期構成を作成し、外部ツールおよび運用・開発上の
    - 使用するホスティング・CIツールの有無と利用方針
    - ビルド、自動テスト、静的解析、実物動作確認に用いるコマンド
    - その他、ソースコードから直接読み取れないドメイン知識やシステム横断の制約
-3. 未作成の項目があれば、`aidd-docs/intents/`ディレクトリ、`aidd-docs/knowledge.md`、および`aidd-docs/knowledge-inbox.md`を作成する。作成時の両ファイルの`status`は`draft`とする。
+3. 未作成の項目があれば、`aidd-docs/intents/`ディレクトリおよび`aidd-docs/knowledge.md`を作成する。作成時の`aidd-docs/knowledge.md`の`status`は`draft`とする。
 4. 人間との確認結果を`aidd-docs/knowledge.md`へ反映する。確認したツール構成、操作方針、および検証コマンドは`aidd-docs/knowledge.md`の`3 運用・開発上の前提`へ記録する。記載事項のないセクションは`該当なし`と記入する。
 5. 品質見直し・修正フローを実行する。
 6. 作成・更新した内容を人間へ提示して確認を得る。確認が完了したら`aidd-docs/knowledge.md`の`status`を`accepted`へ更新し、修正指示がある場合は4へ戻る。

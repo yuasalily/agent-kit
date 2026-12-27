@@ -24,7 +24,7 @@ status: draft
 ### 1.2 変更可能対象
 - `<intent-id>/units.md`
 - `<intent-id>/questions/Q-<NNNN>-uplan-<kebab-slug>.md`
-- `aidd-docs/knowledge-inbox.md`
+- `<intent-id>/knowledge-inbox.md`
 
 ## 2 開始条件
 - `<intent-id>/intent.md`の`status`が`accepted`かつ`intent_status`が`in_progress`であること。

@@ -17,8 +17,6 @@ AI-DDにおけるドキュメントガバナンスおよびワークフローガ
 ### 1.2 全フェーズ共通ルール
 - 二段階承認ゲート
   - 実行対象となるすべてのフェーズはAIによる完了確認と人間による最終承認の二段階の承認ゲートを持つ。
-- 単一Intent進行
-  - 進行中のIntentはリポジトリ全体で同時に最大1つとする。
 - 直列実行
   - すべてのフェーズおよびUnitは直列で実行する。
 - 作成と確認の分離
@@ -42,8 +40,8 @@ flowchart TD
 | 識別子 | フェーズ名 | スコープ | スコープ外 |
 |---|---|---|---|
 | `init` | Intent初期化 | 変更の動機、意図レベルの達成イメージ、および本Intentの大枠の境界を定め、開始を確定する。 | 具体的な機能仕様や受入基準の定義、システム構造や技術方針の決定、Unit分割、詳細設計、および実装手段。 |
-| `close` | Intent完了 | Intent内の成果物・意思決定記録・実装の整合性検証、`aidd-docs/knowledge-inbox.md`の精査・クリアを含むシステム横断で保持すべき知識の`aidd-docs/knowledge.md`への反映、および完了の確定を行う。 | 新たな仕様・設計判断の追加、成果物やソースコード・自動テストの修正、および`aidd-docs/product-vision.md`の改定。 |
-| `abort` | Intent中断 | 進行中Intentの記録凍結と退避先への移動、当該Intentで変更した常設正本および一時メモのIntent開始前状態へのロールバック、および中断状態の確定を行う。 | 仕様・設計の継続検討、ロールバック以外の常設正本および一時メモの変更、および後続Intentの開始。 |
+| `close` | Intent完了 | Intent内の成果物・意思決定記録・実装の整合性検証、`<intent-id>/knowledge-inbox.md`の精査を含むシステム横断で保持すべき知識の`aidd-docs/knowledge.md`への反映、および完了の確定を行う。 | 新たな仕様・設計判断の追加、成果物やソースコード・自動テストの修正、および`aidd-docs/product-vision.md`の改定。 |
+| `abort` | Intent中断 | 進行中Intentの記録凍結と退避先への移動、当該Intentで変更した常設正本のIntent開始前状態へのロールバック、および中断状態の確定を行う。 | 仕様・設計の継続検討、ロールバック以外の常設正本の変更、および後続Intentの開始。 |
 
 #### 1.3.2 開発フェーズ
 | 識別子 | フェーズ名 | スコープ | スコープ外 |
@@ -68,8 +66,6 @@ flowchart TD
   - リポジトリ全体で常時有効な正本。
 - Intent内文書
   - 進行中の当該Intent内でのみ有効な根拠。完了または中断後は変更履歴として扱い、システム全体の正本としては扱わない。
-- 一時メモ
-  - 未整理事項の一時退避先。正本としては扱わない。
 
 | 配置先 | 区分 | 責務 |
 |---|---|---|
@@ -77,8 +73,8 @@ flowchart TD
 | `.agents/skills/aidd` | `常設正本` | AI-DDフロー定義、ガバナンス規約、および各文書のスキーマ定義群。 |
 | `aidd-docs/product-vision.md` | `常設正本` | 製品の存在意義、対象ユーザー、解決する課題、提供価値、および目指す成果。 |
 | `aidd-docs/knowledge.md` | `常設正本` | コードやテストから直接読み取れない、システム横断の知識・制約。 |
-| `aidd-docs/knowledge-inbox.md` | `一時メモ` | 各フェーズで生じたシステム横断の知識・制約候補のうち、他成果物に記録されなかった事項を一時保持する未整理メモ。 |
 | `aidd-docs/intents/<intent-id>/intent.md` | `Intent内文書` | 当該Intentの背景・目的、およびIntent全体のライフサイクル状態を管理するファイル。 |
+| `aidd-docs/intents/<intent-id>/knowledge-inbox.md` | `Intent内文書` | 当該Intentの各フェーズで生じたシステム横断の知識・制約候補のうち、他成果物に記録されなかった事項を保持する未整理メモ。 |
 | `aidd-docs/intents/<intent-id>/questions/` | `Intent内文書` | 当該Intentの質問・意思決定履歴を保持するディレクトリ。 |
 | `aidd-docs/intents/<intent-id>/spec.md` | `Intent内文書` | 当該Intentで追加・変更する機能の外部から観測可能な目的、振る舞い、非機能要件、および受入基準。 |
 | `aidd-docs/intents/<intent-id>/architecture.md` | `Intent内文書` | 当該Intentにおけるシステム全体構造、モジュール境界、技術選定、および横断方針の設計書。 |
@@ -141,5 +137,5 @@ status: <状態>
 | 参照対象 | 表記規則 | 記述例 |
 |---|---|---|
 | `.agents/skills/aidd/`配下の文書間 | 相対パスによるMarkdownリンク | `` [`governance.md`](../governance.md) `` |
-| `aidd-docs/`直下の文書 | リポジトリルート基準のパス | `aidd-docs/product-vision.md`、`aidd-docs/knowledge.md`、`aidd-docs/knowledge-inbox.md` |
+| `aidd-docs/`直下の文書 | リポジトリルート基準のパス | `aidd-docs/product-vision.md`、`aidd-docs/knowledge.md` |
 | `aidd-docs/intents/`配下の文書 | `<intent-id>/<Intent内相対パス>` | `<intent-id>/spec.md`、`<intent-id>/units/<MMMM>-<unit-slug>/design.md` |

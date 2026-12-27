@@ -5,7 +5,7 @@ status: draft
 ---
 
 # Knowledge Document Schema
-本書は`aidd-docs/knowledge.md`および`aidd-docs/knowledge-inbox.md`について定める。
+本書は`aidd-docs/knowledge.md`および`aidd-docs/intents/<intent-id>/knowledge-inbox.md`について定める。
 - 参照対象
   - [`governance.md`](../governance.md)
 
@@ -16,12 +16,12 @@ status: draft
 |---|---|---|
 | `type` | `Knowledge` | 固定値。 |
 | `title` | `System Knowledge` \| `Knowledge Inbox` | 文書の正式名称。 |
-| `status` | `draft` \| `accepted` | 承認状態。`aidd-docs/knowledge.md`は確定時に`accepted`とし、`aidd-docs/knowledge-inbox.md`は常に`draft`とする。 |
+| `status` | `draft` \| `accepted` | 承認状態。`aidd-docs/knowledge.md`は確定時に`accepted`とし、`aidd-docs/intents/<intent-id>/knowledge-inbox.md`は常に`draft`とする。 |
 
 ## 2 記載基準
 - `aidd-docs/knowledge.md`には、ソースコードや自動テストから直接読み取れないシステム横断の知識、制約、運用前提のみを記載する。
 - 特定箇所の実装詳細や一時的な作業メモは記載しない。
-- `aidd-docs/knowledge-inbox.md`は各フェーズで生じた候補を一時保持し、`close`で精査した後に`aidd-docs/knowledge.md`へ反映または破棄してエントリを空にする。
+- `aidd-docs/intents/<intent-id>/knowledge-inbox.md`は当該Intentの各フェーズで生じた候補を保持し、`close`で精査して必要な事項を`aidd-docs/knowledge.md`へ反映する。完了または中断後も精査履歴として保持する。
 
 ## 3 テンプレート
 ### 3.1 `aidd-docs/knowledge.md`
@@ -43,7 +43,7 @@ status: accepted
 - <環境構成、運用手順、既知の注意点>
 ```
 
-### 3.2 `aidd-docs/knowledge-inbox.md`
+### 3.2 `aidd-docs/intents/<intent-id>/knowledge-inbox.md`
 ```markdown
 ---
 type: Knowledge
@@ -53,5 +53,5 @@ status: draft
 
 # Knowledge Inbox
 ## 未整理候補
-- <候補がない場合は「該当なし」>
+- <システム横断の知識・制約の候補>
 ```
