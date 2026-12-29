@@ -29,7 +29,7 @@ status: draft
 ---
 type: Knowledge
 title: System Knowledge
-status: accepted
+status: draft
 ---
 
 # System Knowledge
