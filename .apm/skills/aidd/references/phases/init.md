@@ -15,8 +15,8 @@ status: draft
 `aidd-docs/intents/<intent-id>/intent.md`を作成または更新する。
 1. 変更目的や依頼内容が未提示の場合は人間へ確認する。
 2. 新規作成時は、`aidd-docs/knowledge.md`の`Intent開始前に実施すること`を実行する。
-3. 既存資産、当該Intent内の`accepted`の質問、および指摘や修正指示を踏まえ、`aidd-docs/intents/<intent-id>/intent.md`を作成または更新する。`status`は`draft`、`intent_status`は`in_progress`とする。
-4. 未決定論点がある場合は`質問起票フロー`を実行し、確定済みの範囲まで`aidd-docs/intents/<intent-id>/intent.md`へ反映する。
+3. 既存資産、当該Intent内の`accepted`の質問、および指摘や修正指示を確認する。未決定論点がある場合は`質問起票フロー`を実行する。
+4. 確定済みの範囲で`aidd-docs/intents/<intent-id>/intent.md`を作成または更新する。`status`は`draft`、`intent_status`は`in_progress`とする。
 5. `品質見直し・修正フロー`を実行する。
 6. `知見候補追記フロー`を実行する。
 7. `変更確定フロー`を実行する。
@@ -30,7 +30,7 @@ status: draft
    - 曖昧または冗長な表現がなく、意図を一意に解釈できる。
    - [`governance.md`](../governance.md)1.3.1の`init`のスコープ外へ踏み込んでいない。
    - 変更可能対象の範囲外が変更されていない。
-2. すべて合格した場合は`aidd-docs/intents/<intent-id>/intent.md`の`status`を`reviewed`へ更新する。1つでも不合格の場合は`draft`を維持し、必要に応じて`質問起票フロー`を実行した上で指摘内容を報告する。
+2. すべて合格した場合は`aidd-docs/intents/<intent-id>/intent.md`の`status`を`reviewed`へ更新する。1つでも不合格の場合は`draft`を維持し、未決定論点がある場合は`質問起票フロー`を実行した上で指摘内容を報告する。
 3. `知見候補追記フロー`を実行する。
 4. `変更確定フロー`を実行する。
 

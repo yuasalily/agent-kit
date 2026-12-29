@@ -33,7 +33,7 @@ Intent全体の整合性を検証し、`aidd-docs/knowledge.md`へ必要な知�
    - `aidd-docs/intents/<intent-id>/knowledge-inbox.md`およびIntent内の知見の精査結果に漏れや矛盾がなく、`aidd-docs/knowledge.md`に未記入項目やプレースホルダーが残っていない。
    - `aidd-docs/knowledge.md`へ追記された事項が、アーキテクチャ、型・lint・CI、または自動テストで対処すべき内容ではなく、文書で保持すべきシステム横断の知識や制約に絞られている。
    - 変更可能対象の範囲外が変更されていない。
-2. すべて合格した場合は`aidd-docs/intents/<intent-id>/intent.md`の`intent_status`を`close_reviewed`へ更新する。1つでも不合格の場合は`in_progress`を維持し、必要に応じて`質問起票フロー`を実行した上で指摘内容を報告する。
+2. すべて合格した場合は`aidd-docs/intents/<intent-id>/intent.md`の`intent_status`を`close_reviewed`へ更新する。1つでも不合格の場合は`in_progress`を維持し、未決定論点がある場合は`質問起票フロー`を実行した上で指摘内容を報告する。
 3. `変更確定フロー`を実行する。
 
 ## 3 人間承認フロー
