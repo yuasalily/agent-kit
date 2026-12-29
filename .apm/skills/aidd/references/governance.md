@@ -40,7 +40,7 @@ flowchart TD
 | 識別子 | フェーズ名 | スコープ | スコープ外 |
 |---|---|---|---|
 | `init` | Intent初期化 | 変更の動機、意図レベルの達成イメージ、および本Intentの大枠の境界を定め、開始を確定する。 | 具体的な機能仕様や受入基準の定義、システム構造や技術方針の決定、Unit分割、詳細設計、および実装手段。 |
-| `close` | Intent完了 | Intent内の成果物・意思決定記録・実装の整合性検証、`aidd-docs/intents/<intent-id>/knowledge-inbox.md`の精査を含むシステム横断で保持すべき知識の`aidd-docs/knowledge.md`への反映、および完了の確定を行う。 | 新たな仕様・設計判断の追加、成果物やソースコード・自動テストの修正、および`aidd-docs/product-vision.md`の改定。 |
+| `close` | Intent完了 | 複数Unitを跨ぐIntent全体の整合性検証、`aidd-docs/intents/<intent-id>/knowledge-inbox.md`の精査を含むシステム横断で保持すべき知識の`aidd-docs/knowledge.md`への反映、および完了の確定を行う。 | 新たな仕様・設計判断の追加、成果物やソースコード・自動テストの修正、および`aidd-docs/product-vision.md`の改定。 |
 
 #### 1.3.2 開発フェーズ
 | 識別子 | フェーズ名 | スコープ | スコープ外 |
