@@ -13,7 +13,7 @@ status: draft
 
 ## 1 起草・修正フロー
 `aidd-docs/product-vision.md`を作成または更新する。
-1. `aidd-docs/intents/<intent-id>/intent.md`、既存の`aidd-docs/product-vision.md`、`aidd-docs/knowledge.md`、当該Intent内の`accepted`の質問、および指摘や修正指示を確認する。未決定論点がある場合は`質問起票フロー`を実行する。
+1. 常設正本、作成済みのIntent内文書、および指摘や修正指示を確認する。未決定論点がある場合は`質問起票フロー`を実行する。
 2. 確定済みの範囲で`aidd-docs/product-vision.md`を作成または更新する。`status`は`draft`とする。
 3. `品質見直し・修正フロー`を実行する。
 4. `知見候補追記フロー`を実行する。
@@ -24,7 +24,7 @@ status: draft
 1. 以下の完了条件をすべて検証する。
    - `vision`の`open`の質問が存在しない。
    - 当該Intent内の関連する`accepted`の質問の内容が漏れなく反映され、矛盾がない。
-   - `aidd-docs/intents/<intent-id>/intent.md`の目的および`aidd-docs/knowledge.md`と整合している。
+   - `aidd-docs/knowledge.md`および先行する`accepted`のIntent内文書と整合している。
    - 未記入項目やプレースホルダーが残っていない。
    - 曖昧または冗長な表現がなく、製品ビジョンを一意に解釈できる。
    - [`governance.md`](../governance.md)1.3.2の`vision`のスコープ外へ踏み込んでいない。

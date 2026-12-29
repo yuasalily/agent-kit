@@ -13,7 +13,7 @@ status: draft
 
 ## 1 実施・修正フロー
 Intent全体の整合性を検証し、`aidd-docs/knowledge.md`へ必要な知識を反映する。
-1. 当該Intent内の作成済み成果物、`aidd-docs/intents/<intent-id>/units.md`の全Unitの`impl_status`、`aidd-docs/product-vision.md`、当該Intent内の質問、およびソースコード・自動テストの整合性を検証する。未完了の成果物・Unit、`open`の質問、または不整合が見つかった場合は修正せず、対象フェーズへの手戻りを人間へ報告して終了する。
+1. 常設正本および作成済みのIntent内文書の完了状態と整合性を検証する。未完了事項や不整合が見つかった場合は修正せず、対象フェーズへの手戻りを人間へ報告して終了する。
 2. `aidd-docs/intents/<intent-id>/knowledge-inbox.md`、当該Intent内で得られた知見、当該Intent内の`accepted`の質問、および指摘や修正指示を精査し、システム横断の知識や制約の候補を洗い出す。
 3. 洗い出した各候補について、上位から順にどの段階で対処すべきか判定する。
    - アーキテクチャや構造で違反できない形に排除する。
