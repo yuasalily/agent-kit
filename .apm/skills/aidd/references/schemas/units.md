@@ -49,7 +49,7 @@ status: draft
 ## 2 Unit一覧と実行順
 | `unit` | 責務 | 依存 | 先行・同梱整理 | `impl_status` |
 |---|---|---|---|---|
-| `0001-<unit-slug>` | <当該Unitの責務> | `-` | <整理・旧API削除の範囲。ない場合は「なし」> | `pending` |
+| `0001-<unit-slug>` | <当該Unitの責務> | `-` | <整理・旧API削除の範囲。ない場合は「該当なし」> | `pending` |
 
 ## 3 各Unitの境界と検証到達点
 ### `0001-<unit-slug>`
