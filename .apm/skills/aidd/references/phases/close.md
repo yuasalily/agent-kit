@@ -22,23 +22,20 @@ Intent全体の整合性を検証し、`aidd-docs/knowledge.md`へ必要な知�
    - 上記で強制や検証ができないシステム横断の知識、制約、または運用前提として文書へ記録する。
 4. アーキテクチャ、型・lint・CI、または自動テストで対処すべき候補は`aidd-docs/knowledge.md`へ書かず、後続Intentの候補として人間へ報告する。文書へ記録すべき候補のみ`aidd-docs/knowledge.md`へ反映し、更新した場合は`status`を`draft`とする。未決定論点がある場合は`質問起票フロー`を実行する。
 5. `品質見直し・修正フロー`を実行する。
-6. `変更確定フロー`を実行する。
 
 ## 2 AI完了確認フロー
 `close`の完了条件を検証する。`aidd-docs/knowledge.md`本体は直接修正しない。
-1. 以下の完了条件をすべて検証する。
+1. `差分確認時に実施すること`を実行し、未確定の変更差分を確認する。
+2. 以下の完了条件をすべて検証する。
    - `close`の`open`の質問が存在しない。
    - Intent全体で、目的、受入基準、および常設正本との間に未解消の不整合や統合を妨げるコンフリクトがない。
    - `aidd-docs/intents/<intent-id>/knowledge-inbox.md`およびIntent内の知見の精査結果に漏れや矛盾がなく、`aidd-docs/knowledge.md`に未記入項目やプレースホルダーが残っていない。
    - `aidd-docs/knowledge.md`へ追記された事項が、アーキテクチャ、型・lint・CI、または自動テストで対処すべき内容ではなく、文書で保持すべきシステム横断の知識や制約に絞られている。
    - 変更可能対象の範囲外が変更されていない。
-2. すべて合格した場合は`aidd-docs/intents/<intent-id>/intent.md`の`intent_status`を`close_reviewed`へ更新する。1つでも不合格の場合は`in_progress`を維持し、未決定論点がある場合は`質問起票フロー`を実行した上で指摘内容を報告する。
-3. `変更確定フロー`を実行する。
+3. すべて合格した場合は`aidd-docs/intents/<intent-id>/intent.md`の`intent_status`を`close_reviewed`へ更新する。1つでも不合格の場合は`in_progress`を維持し、未決定論点がある場合は`質問起票フロー`を実行した上で指摘内容を報告する。
 
 ## 3 人間承認フロー
 Intent完了について人間の承認を確認し状態を更新する。
 1. Intent全体の整合性検証の結果および`aidd-docs/knowledge.md`の更新内容について人間の判断を確認する。
-2. 承認された場合は`aidd-docs/intents/<intent-id>/intent.md`の`intent_status`を`completed`へ更新し、`aidd-docs/knowledge.md`の`status`が`draft`であれば`accepted`へ更新する。
+2. 承認された場合は`aidd-docs/intents/<intent-id>/intent.md`の`intent_status`を`completed`へ更新し、`aidd-docs/knowledge.md`の`status`が`draft`であれば`accepted`へ更新する。その上で`変更確定フロー`を実行し、`Intent完了後に実施すること`を実行する。コンフリクトなどで統合できない場合は無理に解消せず人間へ報告して終了する。
 3. 修正指示がある場合は、新たに確定した方針や未決定論点について`質問起票フロー`を実行し、`aidd-docs/intents/<intent-id>/intent.md`の`intent_status`を`in_progress`へ戻す。
-4. `変更確定フロー`を実行する。
-5. 承認された場合は、`aidd-docs/knowledge.md`の`Intent完了後に実施すること`を実行する。コンフリクトなどで統合できない場合は無理に解消せず人間へ報告して終了する。
