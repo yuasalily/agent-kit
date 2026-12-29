@@ -37,5 +37,5 @@ Intent全体の整合性を検証し、`aidd-docs/knowledge.md`へ必要な知�
 ## 3 人間承認フロー
 Intent完了について人間の承認を確認し状態を更新する。
 1. Intent全体の整合性検証の結果および`aidd-docs/knowledge.md`の更新内容について人間の判断を確認する。
-2. 承認された場合は`aidd-docs/knowledge.md`の`status`を`accepted`へ、`aidd-docs/intents/<intent-id>/intent.md`の`intent_status`を`completed`へ更新する。その上で`Intent完了後に実施すること`を実行する。コンフリクトなどで統合できない場合は無理に解消せず人間へ報告して終了する。
+2. 承認された場合は統合を妨げるコンフリクトがないことを確認し、`aidd-docs/knowledge.md`の`status`を`accepted`へ、`aidd-docs/intents/<intent-id>/intent.md`の`intent_status`を`completed`へ更新して`Intent完了後に実施すること`を実行する。コンフリクトや実行失敗により統合できない場合は無理に解消せず、`aidd-docs/knowledge.md`の`status`を`reviewed`へ、`aidd-docs/intents/<intent-id>/intent.md`の`intent_status`を`in_progress`へ戻して人間へ報告し終了する。
 3. 修正指示がある場合は、新たに確定した方針や未決定論点について`質問起票フロー`を実行し、`aidd-docs/knowledge.md`の`status`を`draft`へ戻す。
