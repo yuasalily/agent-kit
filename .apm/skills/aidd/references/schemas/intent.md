@@ -18,7 +18,7 @@ status: draft
 | `id` | `<intent-id>` | 当該Intentの識別子。 |
 | `title` | `<Intentの名称>` | Intentの名称。 |
 | `status` | `draft` \| `reviewed` \| `accepted` | `init`成果物としての承認状態。 |
-| `intent_status` | `in_progress` \| `close_reviewed` \| `completed` | Intent全体のライフサイクル状態。 |
+| `intent_status` | `in_progress` \| `completed` | Intent全体のライフサイクル状態。 |
 
 ## 2 状態と変更可否
 `intent_status`と`status`は常に下表の組み合わせのいずれかを満たさなければならない。`intent_status`が`completed`以外のIntentを進行中のIntentと呼ぶ。
@@ -26,7 +26,6 @@ status: draft
 | `intent_status` | 許容する`status` | Intent配下の変更可否 | 定義 |
 |---|---|---|---|
 | `in_progress` | `draft` \| `reviewed` \| `accepted` | 変更可 | 進行中のIntent。 |
-| `close_reviewed` | `accepted` | 変更可 | `close`のAI完了確認を通過し、人間承認待ちの状態。 |
 | `completed` | `accepted` | 変更不可 | `close`の人間承認を通過し、完了が確定した状態。 |
 
 ## 3 テンプレート

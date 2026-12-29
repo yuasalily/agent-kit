@@ -136,4 +136,4 @@ status: <状態>
 | 参照対象 | 表記規則 | 記述例 |
 |---|---|---|
 | aiddスキル配下の文書間 | 相対パスによるMarkdownリンク | `` [`governance.md`](../governance.md) `` |
-| `aidd-docs/`配下の文書 | リポジトリルート基準のパス | `aidd-docs/product-vision.md`、`aidd-docs/intents/<intent-id>/spec.md` |
+| `aidd-docs/`配下の文書 | 対象ルート基準のパス | `aidd-docs/product-vision.md`、`aidd-docs/intents/<intent-id>/spec.md` |

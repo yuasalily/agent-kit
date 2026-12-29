@@ -20,7 +20,7 @@ Intent全体の整合性を検証し、`aidd-docs/knowledge.md`へ必要な知�
    - 型、lint、またはCIチェックで機械的に強制する。
    - 自動テストで振る舞いを検証する。
    - 上記で強制や検証ができないシステム横断の知識、制約、または運用前提として文書へ記録する。
-4. アーキテクチャ、型・lint・CI、または自動テストで対処すべき候補は`aidd-docs/knowledge.md`へ書かず、後続Intentの候補として人間へ報告する。文書へ記録すべき候補のみ`aidd-docs/knowledge.md`へ反映し、更新した場合は`status`を`draft`とする。未決定論点がある場合は`質問起票フロー`を実行する。
+4. アーキテクチャや構造、型・lint・CI、または自動テストで対処すべき候補は`aidd-docs/knowledge.md`へ書かず、後続Intentの候補として人間へ報告する。文書へ記録すべき候補のみ`aidd-docs/knowledge.md`へ反映し、追記の有無にかかわらず`aidd-docs/knowledge.md`の`status`を`draft`とする。未決定論点がある場合は`質問起票フロー`を実行する。
 5. `品質見直し・修正フロー`を実行する。
 
 ## 2 AI完了確認フロー
@@ -32,10 +32,10 @@ Intent全体の整合性を検証し、`aidd-docs/knowledge.md`へ必要な知�
    - `aidd-docs/intents/<intent-id>/knowledge-inbox.md`およびIntent内の知見の精査結果に漏れや矛盾がなく、`aidd-docs/knowledge.md`に未記入項目やプレースホルダーが残っていない。
    - `aidd-docs/knowledge.md`へ追記された事項が、アーキテクチャ、型・lint・CI、または自動テストで対処すべき内容ではなく、文書で保持すべきシステム横断の知識や制約に絞られている。
    - 変更可能対象の範囲外が変更されていない。
-3. すべて合格した場合は`aidd-docs/intents/<intent-id>/intent.md`の`intent_status`を`close_reviewed`へ更新する。1つでも不合格の場合は`in_progress`を維持し、未決定論点がある場合は`質問起票フロー`を実行した上で指摘内容を報告する。
+3. すべて合格した場合は`aidd-docs/knowledge.md`の`status`を`reviewed`へ更新する。1つでも不合格の場合は`draft`を維持し、未決定論点がある場合は`質問起票フロー`を実行した上で指摘内容を報告する。
 
 ## 3 人間承認フロー
 Intent完了について人間の承認を確認し状態を更新する。
 1. Intent全体の整合性検証の結果および`aidd-docs/knowledge.md`の更新内容について人間の判断を確認する。
-2. 承認された場合は`aidd-docs/intents/<intent-id>/intent.md`の`intent_status`を`completed`へ更新し、`aidd-docs/knowledge.md`の`status`が`draft`であれば`accepted`へ更新する。その上で`Intent完了後に実施すること`を実行する。コンフリクトなどで統合できない場合は無理に解消せず人間へ報告して終了する。
-3. 修正指示がある場合は、新たに確定した方針や未決定論点について`質問起票フロー`を実行し、`aidd-docs/intents/<intent-id>/intent.md`の`intent_status`を`in_progress`へ戻す。
+2. 承認された場合は`aidd-docs/knowledge.md`の`status`を`accepted`へ、`aidd-docs/intents/<intent-id>/intent.md`の`intent_status`を`completed`へ更新する。その上で`Intent完了後に実施すること`を実行する。コンフリクトなどで統合できない場合は無理に解消せず人間へ報告して終了する。
+3. 修正指示がある場合は、新たに確定した方針や未決定論点について`質問起票フロー`を実行し、`aidd-docs/knowledge.md`の`status`を`draft`へ戻す。

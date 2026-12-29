@@ -16,7 +16,7 @@ status: draft
 |---|---|---|
 | `type` | `Knowledge` | 固定値。 |
 | `title` | `System Knowledge` \| `Knowledge Inbox` | 文書の正式名称。 |
-| `status` | `draft` \| `accepted` | 承認状態。`aidd-docs/knowledge.md`は確定時に`accepted`とし、`aidd-docs/intents/<intent-id>/knowledge-inbox.md`は常に`draft`とする。 |
+| `status` | `draft` \| `reviewed` \| `accepted` | 承認状態。`aidd-docs/intents/<intent-id>/knowledge-inbox.md`は常に`draft`とする。 |
 
 ## 2 記載基準
 - `aidd-docs/knowledge.md`には、ソースコードや自動テストから直接読み取れないシステム横断の知識、制約、運用前提のみを記載する。
