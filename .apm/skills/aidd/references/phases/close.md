@@ -25,7 +25,7 @@ Intent全体の整合性を検証し、`aidd-docs/knowledge.md`へ必要な知�
 
 ## 2 AI完了確認フロー
 `close`の完了条件を検証する。`aidd-docs/knowledge.md`本体は直接修正しない。
-1. `差分確認時に実施すること`を実行し、未確定の変更差分を確認する。
+1. 当該フェーズの変更差分を確認する。
 2. 以下の完了条件をすべて検証する。
    - `close`の`open`の質問が存在しない。
    - Intent全体で、目的、受入基準、および常設正本との間に未解消の不整合や統合を妨げるコンフリクトがない。
@@ -37,5 +37,5 @@ Intent全体の整合性を検証し、`aidd-docs/knowledge.md`へ必要な知�
 ## 3 人間承認フロー
 Intent完了について人間の承認を確認し状態を更新する。
 1. Intent全体の整合性検証の結果および`aidd-docs/knowledge.md`の更新内容について人間の判断を確認する。
-2. 承認された場合は`aidd-docs/intents/<intent-id>/intent.md`の`intent_status`を`completed`へ更新し、`aidd-docs/knowledge.md`の`status`が`draft`であれば`accepted`へ更新する。その上で`変更確定フロー`を実行し、`Intent完了後に実施すること`を実行する。コンフリクトなどで統合できない場合は無理に解消せず人間へ報告して終了する。
+2. 承認された場合は`aidd-docs/intents/<intent-id>/intent.md`の`intent_status`を`completed`へ更新し、`aidd-docs/knowledge.md`の`status`が`draft`であれば`accepted`へ更新する。その上で`Intent完了後に実施すること`を実行する。コンフリクトなどで統合できない場合は無理に解消せず人間へ報告して終了する。
 3. 修正指示がある場合は、新たに確定した方針や未決定論点について`質問起票フロー`を実行し、`aidd-docs/intents/<intent-id>/intent.md`の`intent_status`を`in_progress`へ戻す。

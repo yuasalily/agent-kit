@@ -22,7 +22,7 @@ status: draft
 
 ## 2 AI完了確認フロー
 `aidd-docs/intents/<intent-id>/units.md`の完了条件を検証する。成果物本体は直接修正しない。
-1. `差分確認時に実施すること`を実行し、未確定の変更差分を確認する。
+1. 当該フェーズの変更差分を確認する。
 2. 以下の完了条件をすべて検証する。
    - `uplan`の`open`の質問が存在しない。
    - 当該Intent内の関連する`accepted`の質問の内容が漏れなく反映され、矛盾がない。
@@ -39,5 +39,5 @@ status: draft
 ## 3 人間承認フロー
 `aidd-docs/intents/<intent-id>/units.md`について人間の承認を確認し状態を更新する。
 1. `aidd-docs/intents/<intent-id>/units.md`の内容について人間の判断を確認する。
-2. 承認された場合は`aidd-docs/intents/<intent-id>/units.md`の`status`を`accepted`へ更新し、`変更確定フロー`を実行する。
+2. 承認された場合は`aidd-docs/intents/<intent-id>/units.md`の`status`を`accepted`へ更新する。
 3. 修正指示がある場合は、新たに確定した方針や未決定論点について`質問起票フロー`を実行し、`aidd-docs/intents/<intent-id>/units.md`の`status`を`draft`へ戻す。
