@@ -16,7 +16,7 @@ status: draft
    - 既存の常設正本、`accepted`の先行成果物、および当該Intent内の`accepted`の質問から自明に導出できる。
    - 当該Intent内の`accepted`以外の質問、同時に起票する他の質問、または`accepted`ではない成果物を前提としている。
 3. 残った論点ごとに`aidd-docs/intents/<intent-id>/questions/`配下に質問ファイルを作成する。未決定論点の場合は`status`を`open`とし、人間の修正指示で方針が確定済みの場合は採択結果と決定理由を記入して`status`を`accepted`とする。
-4. 確定した方針が同一フェーズの既存の`accepted`の質問の判断を覆す場合、該当する旧質問ファイルの`status`を`superseded`へ更新する。`design`および`impl`の場合は同一Unitの質問に限る。先行フェーズまたは完了済みUnitの確定済み判断を覆す場合は更新せず、人間へ報告する。
+4. 確定した方針が同一フェーズの既存の`accepted`の質問の判断を覆す場合、該当する旧質問ファイルの`status`を`obsolete`へ更新する。`design`および`impl`の場合は同一Unitの質問に限る。先行フェーズまたは完了済みUnitの確定済み判断を覆す場合は更新せず、人間へ報告する。
 
 ## 2 質問対応フロー
 `aidd-docs/intents/<intent-id>/questions/`配下の`open`の質問へ人間の回答を反映する。
@@ -25,7 +25,7 @@ status: draft
   - 回答により判断が覆される同一フェーズの`accepted`の質問ファイルの`status`。`design`および`impl`の場合は同一Unitの質問に限る。
 1. `aidd-docs/intents/<intent-id>/questions/`配下の`open`の質問ファイルを確認し、未回答の論点と選択肢を人間へ提示する。すでに回答が提示されている場合は回答内容と対象質問を突き合わせる。
 2. 回答に基づき対象質問ファイルの決定内容を記入し、`status`を`accepted`または`rejected`へ更新する。
-3. 採択内容が同一フェーズの既存の`accepted`の質問の判断を覆す場合、該当する旧質問ファイルの`status`を`superseded`へ更新する。`design`および`impl`の場合は同一Unitの質問に限る。先行フェーズまたは完了済みUnitの確定済み判断を覆す場合は更新せず、人間へ報告する。
+3. 採択内容が同一フェーズの既存の`accepted`の質問の判断を覆す場合、該当する旧質問ファイルの`status`を`obsolete`へ更新する。`design`および`impl`の場合は同一Unitの質問に限る。先行フェーズまたは完了済みUnitの確定済み判断を覆す場合は更新せず、人間へ報告する。
 
 ## 3 品質見直し・修正フロー
 成果物、ソースコード、自動テストの品質を見直し修正する。対象に該当しない項目は飛ばす。
@@ -63,10 +63,11 @@ status: draft
 3. 変更差分を確認し、対象範囲が基準点の状態へ戻っていることを確認して終了する。
 
 ## 6 手戻りフロー
-先行フェーズまたは完了済みUnitの確定済み判断・成果物を見直す必要が生じた場合に、人間と確認の上で見直し対象の状態を戻す。
+先行フェーズまたは完了済みUnitの確定済み判断・成果物を見直す必要が生じた場合に、人間と確認の上で手戻り先以降の状態を戻す。
 - 変更可能対象
-  - 人間と合意した見直し対象となる成果物の`status`
-  - `aidd-docs/intents/<intent-id>/units.md`の該当Unit行の`impl_status`
-1. 手戻りが必要になった原因、手戻り先のフェーズまたはUnit、および影響を受ける既存の確定済み成果物を整理し、人間へ報告して見直し対象と作業中変更の扱いを確認する。
+  - 手戻り先以降に当該Intentで作成・更新した成果物の`status`
+  - 手戻り先以降のUnitに対応する`aidd-docs/intents/<intent-id>/units.md`の`impl_status`
+  - 手戻りにより覆すまたは前提が崩れる`accepted`の質問ファイルの`status`
+1. 手戻りが必要になった原因、手戻り先のフェーズまたはUnit、戻す対象となる手戻り先以降の成果物とUnit、手戻りにより覆るまたは前提が崩れる`accepted`の質問、および作業中変更の扱いを整理し、人間へ報告して確認を得る。
 2. 作業中の変更を破棄する必要がある場合は、`ロールバックフロー`を実行する。
-3. 人間と合意した見直し対象について、該当成果物の`status`を`draft`へ、`impl`が見直し対象に含まれる場合は`aidd-docs/intents/<intent-id>/units.md`の該当Unit行の`impl_status`を`pending`へ戻して終了する。
+3. 手戻り先以降に当該Intentで作成・更新したすべての成果物の`status`を`draft`へ、手戻り先以降のすべてのUnitの`aidd-docs/intents/<intent-id>/units.md`の`impl_status`を`pending`へ戻し、確認した`accepted`の質問ファイルの`status`を`obsolete`へ更新して終了する。

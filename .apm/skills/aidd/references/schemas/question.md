@@ -19,7 +19,7 @@ status: draft
 | `title` | `<論点の名称>` | 解決する論点・判断事項を表す名称。 |
 | `phase` | `<phase>` | 質問の対象フェーズ。 |
 | `unit` | `<Unitディレクトリ名>` \| `-` | 質問の対象Unit。ない場合は`-`。 |
-| `status` | `open` \| `accepted` \| `superseded` \| `rejected` | 質問・意思決定の状態。 |
+| `status` | `open` \| `accepted` \| `obsolete` \| `rejected` | 質問・意思決定の状態。 |
 
 ## 2 状態と変更可否
 質問ファイルは`aidd-docs/intents/<intent-id>/questions/`直下に配置され、常に下表のいずれかの状態を満たさなければならない。
@@ -28,7 +28,7 @@ status: draft
 |---|---|---|
 | `open` | 選択肢の採否が未確定の状態。 | 変更可 |
 | `accepted` | 選択肢が採択され、当該Intent内で現在有効な決定である状態。 | `status`のみ変更可 |
-| `superseded` | 過去に採択された後、当該Intent内の別の`accepted`の質問により置き換えられ無効となった状態。 | 変更不可 |
+| `obsolete` | 過去に採択された後、別の決定や手戻りにより無効となった状態。 | 変更不可 |
 | `rejected` | 前提誤りや検討不要により論点自体が取り下げられた状態。 | 変更不可 |
 
 ## 3 テンプレート
