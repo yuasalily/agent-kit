@@ -19,6 +19,8 @@ status: draft
 | `status` | `draft` \| `reviewed` \| `accepted` | 承認状態。`aidd-docs/intents/<intent-id>/knowledge-inbox.md`は常に`draft`とする。 |
 
 ## 2 テンプレート
+本文は以下のテンプレートを基準とし、ワークフローが直接参照する`運用・開発上の前提`の項目および`未整理候補`を維持する範囲で項目を追加・削除してよい。
+
 ### 2.1 `aidd-docs/knowledge.md`
 ```markdown
 ---

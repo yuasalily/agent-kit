@@ -19,7 +19,7 @@ status: draft
 | `status` | `draft` \| `reviewed` \| `accepted` | 承認状態。 |
 
 ## 2 テンプレート
-本文は以下のテンプレートに従う。
+本文は以下のテンプレートを基準とし、必要に応じて項目を追加・削除してよい。
 
 ```markdown
 ---
